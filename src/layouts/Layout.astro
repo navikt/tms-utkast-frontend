@@ -48,9 +48,11 @@ const { DECORATOR_HEAD_ASSETS, DECORATOR_HEADER, DECORATOR_FOOTER, DECORATOR_SCR
   </head>
   <body class="main">
   <Fragment set:html={DECORATOR_HEADER} />
-    <div class={styles.container}>
-      <slot />
-    </div>
+    <main id="maincontent">
+      <div class={styles.container}>
+        <slot />
+      </div>
+    </main>
   <Fragment set:html={DECORATOR_FOOTER} />
   <Fragment set:html={DECORATOR_SCRIPTS} />
   </body>
