@@ -1,9 +1,10 @@
 ---
 import "@navikt/ds-css";
-import { MIN_SIDE_URL } from "astro:env/server";
+import { MIN_SIDE_URL, STAGING_ORIGIN } from "astro:env/server";
 import { fetchDecoratorHtml } from "@navikt/nav-dekoratoren-moduler/ssr";
 import type { Language } from "@src/shared/language/language";
 import { getDecoratorEnvironment } from "@src/shared/utils/environment";
+import { getLanguageUrls } from "@src/shared/utils/languageUrls";
 import styles from "./Layout.module.css";
 
 const language = Astro.currentLocale as Language;
@@ -13,23 +14,7 @@ const Decorator = await fetchDecoratorHtml({
   params: {
     context: "privatperson",
     language: language,
-    availableLanguages: [
-      {
-        locale: "nb",
-        url: `${MIN_SIDE_URL}utkast/nb`,
-        handleInApp: false,
-      },
-      {
-        locale: "en",
-        url: `${MIN_SIDE_URL}utkast/en`,
-        handleInApp: false,
-      },
-      {
-        locale: "nn",
-        url: `${MIN_SIDE_URL}utkast/nn`,
-        handleInApp: false,
-      },
-    ],
+    availableLanguages: getLanguageUrls(MIN_SIDE_URL, STAGING_ORIGIN),
   },
 });
 

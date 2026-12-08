@@ -44,6 +44,7 @@ export default defineConfig({
         access: "secret",
         default: "http://localhost:4321/minside/",
       }),
+      STAGING_ORIGIN: envField.string({ context: "server", access: "secret", optional: true }),
     },
   },
 });
