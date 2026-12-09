@@ -1,35 +1,32 @@
 ---
 import "@navikt/ds-css";
-import { MIN_SIDE_URL } from "astro:env/server";
+import {
+  MIN_SIDE_URL,
+  STAGING_BUILT_AT,
+  STAGING_ORIGIN,
+  STAGING_PR,
+  STAGING_PR_URL,
+  STAGING_SLOT,
+  STAGING_TITLE,
+} from "astro:env/server";
 import { fetchDecoratorHtml } from "@navikt/nav-dekoratoren-moduler/ssr";
 import type { Language } from "@src/shared/language/language";
+import StagingBanner from "@src/shared/staging-banner/StagingBanner";
 import { getDecoratorEnvironment } from "@src/shared/utils/environment";
+import { getLanguageUrls } from "@src/shared/utils/languageUrls";
+import { readStagingInfo } from "@src/shared/utils/staging";
 import styles from "./Layout.module.css";
 
 const language = Astro.currentLocale as Language;
+
+const stagingInfo = readStagingInfo({ STAGING_SLOT, STAGING_PR, STAGING_TITLE, STAGING_PR_URL, STAGING_BUILT_AT });
 
 const Decorator = await fetchDecoratorHtml({
   env: getDecoratorEnvironment(),
   params: {
     context: "privatperson",
     language: language,
-    availableLanguages: [
-      {
-        locale: "nb",
-        url: `${MIN_SIDE_URL}utkast/nb`,
-        handleInApp: false,
-      },
-      {
-        locale: "en",
-        url: `${MIN_SIDE_URL}utkast/en`,
-        handleInApp: false,
-      },
-      {
-        locale: "nn",
-        url: `${MIN_SIDE_URL}utkast/nn`,
-        handleInApp: false,
-      },
-    ],
+    availableLanguages: getLanguageUrls(MIN_SIDE_URL, STAGING_ORIGIN),
   },
 });
 
@@ -48,6 +45,7 @@ const { DECORATOR_HEAD_ASSETS, DECORATOR_HEADER, DECORATOR_FOOTER, DECORATOR_SCR
   </head>
   <body class="main">
   <Fragment set:html={DECORATOR_HEADER} />
+  <StagingBanner info={stagingInfo} />
     <main id="maincontent">
       <div class={styles.container}>
         <slot />
