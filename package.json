@@ -37,7 +37,7 @@
     "@biomejs/biome": "2.6.9",
     "@navikt/astro-mocks": "0.1.5",
     "@navikt/browserslist-config": "0.2.0",
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.65.2",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "7.0.1",
     "@testing-library/react": "16.3.3",
